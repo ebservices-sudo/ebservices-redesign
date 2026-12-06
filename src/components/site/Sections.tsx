@@ -29,7 +29,7 @@ import {
   WebsiteDiagram,
 } from "./Blueprints";
 import { services } from "@/lib/services";
-import { EMAIL, PHONE, MESSAGES, SOCIAL, waLink } from "@/lib/site";
+import { EMAIL, PHONE, MESSAGES, SOCIAL, waLink, mailtoLink, openEmail } from "@/lib/site";
 import ebLogo from "@/assets/eb-logo.png";
 
 export const WRAP = "mx-auto max-w-[1280px] px-5 sm:px-8";
@@ -905,7 +905,7 @@ export function CTA(_props: { index?: string | null }) {
   const { t, lang } = useSite();
   const rows = [
     { l: "WhatsApp", v: PHONE, href: waLink(t(MESSAGES.hello, MESSAGES.helloSq)) },
-    { l: "Email", v: EMAIL, href: `mailto:${EMAIL}` },
+    { l: "Email", v: EMAIL, href: mailtoLink },
     { l: "Instagram", v: "@ebservicesks", href: SOCIAL.instagram },
     { l: "Facebook", v: "EB Services", href: SOCIAL.facebook },
   ];
@@ -954,7 +954,7 @@ export function CTA(_props: { index?: string | null }) {
               <WhatsAppIcon className="size-4" />
               {t("Message us on WhatsApp", "Na shkruani në WhatsApp")}
             </a>
-            <a href={`mailto:${EMAIL}`} className={BTN_GHOST_LIGHT}>
+            <a href={mailtoLink} onClick={openEmail} className={BTN_GHOST_LIGHT}>
               {t("Send an email", "Dërgo email")}
             </a>
           </div>
@@ -967,6 +967,7 @@ export function CTA(_props: { index?: string | null }) {
                   href={r.href}
                   target={r.l === "Email" ? undefined : "_blank"}
                   rel="noreferrer"
+                  onClick={r.l === "Email" ? openEmail : undefined}
                   className="group flex items-center justify-between gap-4 rounded-[20px] border border-white/12 px-6 py-5 hover:bg-white hover:text-navy transition-colors"
                 >
                   <span className="min-w-0">

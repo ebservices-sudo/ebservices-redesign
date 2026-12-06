@@ -19,3 +19,20 @@ export const MESSAGES = {
 export function waLink(text: string = MESSAGES.hello) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 }
+
+// Email links: a bare mailto: does nothing on desktops without a mail app,
+// so on desktop we open Gmail's web compose in a new tab instead.
+export const EMAIL_SUBJECT = "Inquiry from ebservicesks.com";
+export const mailtoLink = `mailto:${EMAIL}?subject=${encodeURIComponent(EMAIL_SUBJECT)}`;
+export const gmailComposeLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(EMAIL_SUBJECT)}`;
+
+function isMobileDevice() {
+  if (typeof navigator === "undefined") return false;
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+}
+
+export function openEmail(e: { preventDefault: () => void }) {
+  if (isMobileDevice()) return; // let mailto: open the phone's mail app
+  e.preventDefault();
+  window.open(gmailComposeLink, "_blank", "noopener,noreferrer");
+}
